@@ -1,0 +1,19 @@
+# Unity Generated
+[Ll]ibrary/
+[Tt]emp/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Oo]bj/
+[Mm]emoryCaptures/
+
+# IDE
+.vscode/
+*.csproj
+*.sln
+*.user
+*.pidb
+
+# OS
+.DS_Store
+Thumbs.db

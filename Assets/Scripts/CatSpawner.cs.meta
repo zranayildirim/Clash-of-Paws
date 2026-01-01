@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: cd5e940cbea46f94eacffe795d77968e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - spawnPoint: {instanceID: 0}
+  - meleeCatPrefab: {fileID: 259795162914573118, guid: 18df3b8ba338ec643855cac127623f3d, type: 3}
+  - rangedCatPrefab: {fileID: 259795162914573118, guid: b0cd795d646ac4947af90ada5cd14c43, type: 3}
+  - tankCatPrefab: {fileID: 259795162914573118, guid: eca4aa1b039ce024eb699a052e12e83c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
