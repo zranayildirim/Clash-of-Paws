@@ -10,25 +10,42 @@ public class GameFlowManager : MonoBehaviour
 
     public Behaviour[] enableOnGameStart;
 
-    private int dialogueIndex = 0;
+    [Header("Level Settings")]
+    public bool skipStartMenu = false; // ✅ NEW
 
-    private readonly string[] lines =
-    {
-        "Dogboys: We’re taking the house. It’s time to live comfy!",
-        "Catboys: Not happening. This house is ours!",
-        "Dogboys: Then we’ll settle it… paws to paws!",
-    };
+    [Header("Dialogue")]
+    [TextArea]
+    public string[] lines; // ✅ NOW EDITABLE PER LEVEL
+
+    private int dialogueIndex = 0;
 
     void Start()
     {
         Debug.Log("GameFlowManager Start() ran");
 
-        if (startMenuPanel != null) startMenuPanel.SetActive(true);
-        if (dialoguePanel != null) dialoguePanel.SetActive(false);
-        if (gameplayUIPanel != null) gameplayUIPanel.SetActive(false);
+        if (skipStartMenu)
+        {
+            // 🔥 Level 2 behavior
+            if (startMenuPanel != null) startMenuPanel.SetActive(false);
+            if (dialoguePanel != null) dialoguePanel.SetActive(true);
+            if (gameplayUIPanel != null) gameplayUIPanel.SetActive(false);
 
-        SetGameplaySystems(false);
-        Time.timeScale = 0f;
+            dialogueIndex = 0;
+            ShowCurrentLine();
+
+            Time.timeScale = 0f;
+            SetGameplaySystems(false);
+        }
+        else
+        {
+            // 🔥 Level 1 behavior (original)
+            if (startMenuPanel != null) startMenuPanel.SetActive(true);
+            if (dialoguePanel != null) dialoguePanel.SetActive(false);
+            if (gameplayUIPanel != null) gameplayUIPanel.SetActive(false);
+
+            SetGameplaySystems(false);
+            Time.timeScale = 0f;
+        }
     }
 
     public void OnClickStart()
@@ -62,7 +79,13 @@ public class GameFlowManager : MonoBehaviour
     {
         if (dialogueText == null)
         {
-            Debug.LogError("DialogueText is NOT assigned in GameFlowManager!");
+            Debug.LogError("DialogueText is NOT assigned!");
+            return;
+        }
+
+        if (lines.Length == 0)
+        {
+            Debug.LogError("No dialogue lines set!");
             return;
         }
 

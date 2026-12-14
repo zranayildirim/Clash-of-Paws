@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7109195394695942308}
   - component: {fileID: 8621570357960062936}
   - component: {fileID: -5752218384207215249}
+  - component: {fileID: 249557238671399618}
   m_Layer: 0
   m_Name: CatRanged
   m_TagString: Cat
@@ -33,7 +34,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -11.03, y: -1.7, z: 0}
-  m_LocalScale: {x: 0.2022943, y: 0.2022943, z: 0.4045886}
+  m_LocalScale: {x: 0.185, y: 0.185, z: 0.37}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -219,3 +220,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 1.2
+--- !u!114 &249557238671399618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259795162914573118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 343596cfb7f8deb44ab1aa734d1ca094, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yOffset: -0.2

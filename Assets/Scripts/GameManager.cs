@@ -34,7 +34,6 @@ public class GameManager : MonoBehaviour
             endGamePanel.SetActive(false);
     }
 
-
     public bool SpendCoins(int amount)
     {
         if (gameOver) return false;
@@ -58,15 +57,35 @@ public class GameManager : MonoBehaviour
             coinsText.text = coins.ToString();
     }
 
-   
+    // 🔥 UPDATED: Dogs win → go to next level
     public void OnCatBaseDestroyed()
     {
-        GameOver(dogsWin: true);
+        LoadNextLevel();
     }
 
+    // Cats win → normal game over
     public void OnDogBaseDestroyed()
     {
-        GameOver(dogsWin: false);
+        GameOver(false);
+    }
+
+    void LoadNextLevel()
+    {
+        if (gameOver) return;
+
+        Time.timeScale = 1f;
+
+        int currentIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextIndex = currentIndex + 1;
+
+        if (nextIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(nextIndex);
+        }
+        else
+        {
+            GameOver(true); // last level → final win
+        }
     }
 
     void GameOver(bool dogsWin)
